@@ -6,19 +6,7 @@ from decimal import Decimal
 from typing import Dict, List, Optional, Set
 from zoneinfo import ZoneInfo
 import asyncpg
-
-try:
-    activity = importlib.import_module("temporalio.activity")
-except ModuleNotFoundError as exc:
-    if exc.name != "temporalio":
-        raise
-
-    class _ActivityFallback:
-        @staticmethod
-        def defn(*, name=None):
-            return lambda function: function
-
-    activity = _ActivityFallback()
+from temporalio import activity
 
 @dataclass
 class MilestoneEvent:
