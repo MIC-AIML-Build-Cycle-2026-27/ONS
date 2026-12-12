@@ -26,6 +26,7 @@ kaggle.json
 data/raw/
 data/processed/
 data/private/
+data/
 *.csv.gz
 *.parquet
 *.h5
